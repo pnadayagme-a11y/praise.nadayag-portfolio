@@ -470,6 +470,9 @@
     .live.season-tag { color: #ff7a1a; text-shadow: 0 0 8px #ff7a1a; }
     .seasonal .feature-list span { color: #ff7a1a; text-shadow: 0 0 8px #ff7a1a; }
     .seasonal .shot:hover { border-color: #ff7a1a; }
+    .project.featured.xmas { border-color: rgba(255, 77, 77, 0.45); box-shadow: 0 0 30px rgba(255, 77, 77, 0.12); }
+    .project.featured.xmas:hover { border-color: #ff4d4d; box-shadow: 0 0 30px rgba(255, 77, 77, 0.22); }
+    .xmas .live { color: #ff6b6b; }
 
     /* ========== KLX PAGES GALLERY ========== */
     .klx-pages { grid-column: 1 / -1; }
@@ -825,7 +828,7 @@
           <div class="stats">
             <div class="stat"><b>1.5</b><span>years building websites</span></div>
             <div class="stat"><b>24/7</b><span>bookings, even while you sleep</span></div>
-            <div class="stat"><b>5</b><span>projects built, 4 live</span></div>
+            <div class="stat"><b>6</b><span>projects built, 5 live</span></div>
             <div class="stat"><b>PH</b><span>Philippines-based, works remote</span></div>
           </div>
         </div>
@@ -951,6 +954,35 @@
           </div>
         </article>
 
+
+        <!-- Landing page: KLX Christmas campaign -->
+        <article class="window project featured xmas reveal">
+          <div class="window-head">
+            <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="path">klxphotobooth.space/christmas</span>
+            <span class="live">● LIVE</span>
+          </div>
+          <div class="project-body featured-body">
+            <div>
+              <div class="project-emoji" aria-hidden="true">🎄🧾</div>
+              <h3>KLX Christmas Landing Page: "Malipayong Pasko!"</h3>
+              <p>A holiday campaign page that fills KLX's December calendar. Visitors tap to open a gift-style surprise, then see a live countdown to Christmas, the events it's perfect for (company parties, family reunions, church programs, New Year's Eve), two holiday packages, and which December dates are still open. Every button leads to booking, with gift certificates for anyone who wants to give a booth instead.</p>
+              <div class="tags"><span>Landing Page</span><span>Campaign</span><span>Animations</span><span>Countdown Timer</span><span>Bisaya Copy</span><span>Booking Funnel</span></div>
+            </div>
+            <ul class="feature-list">
+              <li><span>✓</span> Tap-to-open gift intro</li>
+              <li><span>✓</span> Live countdown to Christmas</li>
+              <li><span>✓</span> Classic and Premium holiday packages</li>
+              <li><span>✓</span> December slots: open vs booked dates</li>
+              <li><span>✓</span> Gift a Booth certificates</li>
+              <li><span>✓</span> Book, call and Messenger buttons</li>
+            </ul>
+            <div class="project-actions">
+              <a class="btn btn-primary" href="https://klxphotobooth.space/christmas.html" target="_blank" rel="noopener">view_page() →</a>
+              <small>// tap the gift to open it</small>
+            </div>
+          </div>
+        </article>
 
         <!-- Live project: ReelBoard Studio (video review platform) -->
         <article class="window project featured reveal">
@@ -1213,10 +1245,11 @@
       about: "<b>Praise Nadayag</b> is a website developer from Iligan City, Philippines, with <b>1.5 years</b> of experience. He builds <b>booking systems</b> with <b>online payment</b> and <b>email automation</b>: customers book and pay online, then get an email receipt once their booking is confirmed.",
       skills: "Here's what Praise works with:<ul><li>HTML5, CSS3 and JavaScript</li><li>Booking systems and email automation</li><li>Supabase for accounts and data</li><li>Responsive design that looks great on phones</li><li>GitHub and Vercel for code and deployment</li></ul>",
       experience: "Praise has <b>1.5 years</b> of experience building websites. His focus is booking systems and email automation. His live booking site is <b>KLX Receipt Photobooth</b>. He's also building <b>Tahanan</b>, a rental listing platform, and made <b>Tag Quest</b>, a game that teaches HTML.",
-      projects: "Here are Praise's projects:<ul><li><b>KLX Receipt Photobooth</b> (live): a booking website with a calendar, auto billing, QR payment and email confirmation</li><li><b>KLX Halloween landing page</b> (live): a \"Trick or Receipt\" seasonal campaign with interactive effects and booking-focused design</li><li><b>Tahanan</b> (in development): a rental listing platform for boarding houses and rooms in Iligan City</li><li><b>Tag Quest</b> (live): a game for students and beginners learning HTML</li><li><b>ReelBoard Studio</b> (live): a video review and approval platform for video editors and their clients</li></ul>Ask me about any of them!",
+      projects: "Here are Praise's projects:<ul><li><b>KLX Receipt Photobooth</b> (live): a booking website with a calendar, auto billing, QR payment and email confirmation</li><li><b>KLX Christmas landing page</b> (live): a \"Malipayong Pasko!\" holiday campaign with a gift-style intro, Christmas countdown and December booking slots</li><li><b>KLX Halloween landing page</b> (live): a \"Trick or Receipt\" seasonal campaign with interactive effects and booking-focused design</li><li><b>Tahanan</b> (in development): a rental listing platform for boarding houses and rooms in Iligan City</li><li><b>Tag Quest</b> (live): a game for students and beginners learning HTML</li><li><b>ReelBoard Studio</b> (live): a video review and approval platform for video editors and their clients</li></ul>Ask me about any of them!",
       reelboard: "<b>ReelBoard Studio</b> 🎬 is a video review and content calendar platform for video editors and their clients.<ul><li>Editors upload videos straight to their own Google Drive from a calendar</li><li>Each client gets a private link to watch, comment and approve, with no login</li><li>Tracks approval and Scheduled / Published status</li><li>Warns when the same content is reused too soon</li><li>Undo / Redo, even for deleted videos</li></ul>Built with Supabase, the Google Drive API and Vercel. <a href='reelboard-studio-demo.html' target='_blank' rel='noopener'>Try the demo here</a>!",
       tagquest: "<b>Tag Quest</b> 🎮 is a browser game for anyone who wants to learn or get familiar with HTML.<ul><li>Pick <b>Easy</b>, <b>Normal</b> or <b>Hard</b> mode</li><li>Answer tag challenges by choosing or typing the right tag</li><li>See the correct answer and a short explanation every time</li><li>Use 50/50 hints in Easy, beat the 20-second timer in Hard</li><li>Your best score is saved for each mode</li></ul>It's live, <a href='tag-quest.html' target='_blank' rel='noopener'>play it here</a>!",
       klx: "<b>KLX Receipt Photobooth</b> 🧾📸 is a full booking website for a photobooth business in Iligan City. Customers can:<ul><li>Pick an open date on a live calendar</li><li>Fill out a booking form with add-ons</li><li>See their total and 50% downpayment computed automatically</li><li>Pay by QR and upload proof of payment</li><li>Get their booking confirmation by email</li></ul>It also has gift certificate ordering and mini games. See it live at <a href='https://klxphotobooth.space' target='_blank' rel='noopener'>klxphotobooth.space</a>",
+      christmas: "<b>Malipayong Pasko!</b> 🎄 is a live Christmas landing page Praise built for KLX.<ul><li>Tap-to-open gift intro</li><li>Live countdown to Christmas</li><li>Classic and Premium holiday packages</li><li>December slots showing open and booked dates</li><li>Gift a Booth certificates</li></ul><a href='https://klxphotobooth.space/christmas.html' target='_blank' rel='noopener'>See it live here</a>!",
       halloween: "<b>Trick or Receipt!</b> 🎃 is a live Halloween landing page Praise built for KLX, with a booking-focused campaign and interactive Halloween details. <a href='https://klxphotobooth.space/halloween.html' target='_blank' rel='noopener'>See it live here</a> (turn your volume up!)",
       tahanan: "<b>Tahanan</b> 🏠 is a rental listing platform for boarding houses, rooms and small houses in Iligan City, like Airbnb for local rentals.<ul><li>Owners create an account and post their place with photos, rates, house rules and a Google Maps pin</li><li>Owners choose their target tenants (students or workers)</li><li>Owners are verified with a valid ID and business permit</li><li>An admin approves listings before they go live</li></ul>It's <b>in development</b> right now, with the backend being built on Supabase. Launching soon!",
       booking: "Here's how Praise's booking websites work:<ul><li><b>1.</b> The customer books online, any time of day</li><li><b>2.</b> The system saves the booking automatically</li><li><b>3.</b> A receipt confirmation lands in their email within seconds</li></ul>No manual typing, no missed messages. Bookings 24/7, even while you sleep. 😴",
@@ -1232,6 +1265,7 @@
     // Keywords that point to each answer. Earlier topics win ties.
     const intents = [
       { id: "klx", words: ["klx", "photobooth", "photo booth", "klxphotobooth"] },
+      { id: "christmas", words: ["christmas", "xmas", "pasko", "malipayong pasko", "holiday", "holidays", "december", "new year", "company party", "reunion"] },
       { id: "halloween", words: ["halloween", "trick", "treat", "landing page", "landing pages", "landing", "campaign", "promo", "spooky"] },
       { id: "tahanan", words: ["tahanan", "rental", "rentals", "rent", "boarding", "boarding house", "boarding houses", "room", "rooms", "dorm", "bedspace", "listing", "listings", "landlord", "tenant"] },
       { id: "cv", words: ["cv", "resume", "résumé", "curriculum vitae", "download cv", "download resume"] },
