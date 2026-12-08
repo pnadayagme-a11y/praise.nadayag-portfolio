@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ReelBoard Studio</title>
+<title>Content Calendar Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -223,7 +223,7 @@ button{cursor:pointer}
 <script>(function(){var m=(location.hash||'#editor').slice(1);document.querySelectorAll('#pvbar a').forEach(function(a){if(a.dataset.pv===m)a.classList.add('on');a.onclick=function(e){e.preventDefault();location.hash=a.dataset.pv;location.reload();};});})();</script>
 <div id="login" hidden>
   <form id="lForm">
-    <span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d6d"/><stop offset="1" stop-color="#ffb347"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><rect x="7" y="9" width="18" height="14" rx="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M14 13v6l5-3z" fill="#fff"/></svg><b>ReelBoard <i>Studio</i></b></span>
+    <span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d6d"/><stop offset="1" stop-color="#ffb347"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><rect x="7" y="9" width="18" height="14" rx="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M14 13v6l5-3z" fill="#fff"/></svg><b>Content Calendar <i>Studio</i></b></span>
     <h1 id="lTitle">Sign in</h1>
     <p id="lSub">Upload, review and approve every cut in one board.</p>
     <input id="lName" placeholder="Your name (shown to your clients)" autocomplete="name" maxlength="60" aria-label="Your name" hidden>
@@ -239,7 +239,7 @@ button{cursor:pointer}
 <div class="loading" id="loading">Loading board…</div>
 
 <div class="wrap" id="app" hidden>
-  <div class="appbar"><span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d6d"/><stop offset="1" stop-color="#ffb347"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg2)"/><rect x="7" y="9" width="18" height="14" rx="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M14 13v6l5-3z" fill="#fff"/></svg><b>ReelBoard <i>Studio</i></b></span><span class="abr" id="abr"></span></div>
+  <div class="appbar"><span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d6d"/><stop offset="1" stop-color="#ffb347"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg2)"/><rect x="7" y="9" width="18" height="14" rx="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M14 13v6l5-3z" fill="#fff"/></svg><b>Content Calendar <i>Studio</i></b></span><span class="abr" id="abr"></span></div>
   <div class="cover" id="cover"><div class="cvb" id="cvb"><button id="cvDel" hidden>Remove</button><button id="cvBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="cvLbl">Add cover</span></button></div><input type="file" id="cvf" accept="image/*" hidden></div>
   <header class="prof">
     <button class="av" id="avBtn" aria-label="Change profile picture" title="Change profile picture"><span id="avImg"></span><i class="cam" id="avCam" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i></button><input type="file" id="pfp" accept="image/*" hidden>
@@ -270,7 +270,7 @@ button{cursor:pointer}
   </nav>
 
   <main id="view"></main>
-  <footer class="pby" id="pby" hidden>Powered by <b>ReelBoard Studio</b></footer>
+  <footer class="pby" id="pby" hidden>Powered by <b>Content Calendar Studio</b></footer>
   <input type="file" id="file" accept="video/*" multiple hidden>
 </div>
 
@@ -466,7 +466,7 @@ function paintProfile() {
     $('#pName').innerHTML = '<input class="ed" id="pNameIn" aria-label="Your name" value="' + esc(name) + '">';
     $('#pBio').innerHTML = '<input class="ed" id="pBioIn" aria-label="Bio" value="' + esc(bio) + '">';
   } else { $('#pName').textContent = name; $('#pBio').textContent = bio; }
-  document.title = name + ' \u00b7 ReelBoard Studio';
+  document.title = name + ' \u00b7 Content Calendar Studio';
   $('#mName').textContent = name;
   const u = String(profile.avatar || '');
   [$('#avImg'), $('#mAv')].forEach(el => { el.textContent = ''; if (u.startsWith('data:image/')) { const i = new Image(); i.src = u; i.alt = ''; el.appendChild(i); } else el.textContent = (name[0] || 'F').toUpperCase(); });
@@ -562,7 +562,7 @@ async function folderOk(id) { try { const r = await gfetch('https://www.googleap
 async function ensureFolder() {
   if (board.drive_folder_id && await folderOk(board.drive_folder_id)) return board.drive_folder_id;
   let root = profile.drive_root_id;
-  if (!root || !(await folderOk(root))) { root = await mkFolder('ReelBoard Studio'); await saveProfile({ drive_root_id: root }); }
+  if (!root || !(await folderOk(root))) { root = await mkFolder('Content Calendar Studio'); await saveProfile({ drive_root_id: root }); }
   const f = await mkFolder(board.name, root);
   board.drive_folder_id = f; await sb.from('boards').update({ drive_folder_id: f }).eq('id', board.id);
   return f;
