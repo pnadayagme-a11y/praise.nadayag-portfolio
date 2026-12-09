@@ -20,8 +20,7 @@ ABOUT PRAISE
 
 PROJECTS
 1. KLX Receipt Photobooth (LIVE, https://klxphotobooth.space): full booking website for a photobooth business. Live availability calendar, booking form with add-ons, automatic total and 50% downpayment, QR payment, proof of payment upload, email booking confirmation, gift certificate ordering, mini games, and an AI chat bot that answers customer questions and helps with bookings.
-2. Tahanan (IN DEVELOPMENT): rental listing platform for boarding houses, rooms and small houses in Iligan City, like Airbnb for local rentals. Owner accounts and listings, photos, rates, house rules, Google Maps pin, target tenants (students or workers), owner ID and business permit verification, admin approval. Backend on Supabase, launching soon.
-3. Tag Quest (LIVE, on this site at tag-quest.html): browser game that teaches HTML. Easy, Normal and Hard modes, 40+ shuffled questions, multiple choice and type-the-tag challenges, instant explanations, 50/50 hints, lives, speed timer, best score saved.
+2. Tag Quest (LIVE, on this site at tag-quest.html): browser game that teaches HTML. Easy, Normal and Hard modes, 40+ shuffled questions, multiple choice and type-the-tag challenges, instant explanations, 50/50 hints, lives, speed timer, best score saved.
 
 CONTACT
 - Email: pnadayag.work@gmail.com
