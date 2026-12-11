@@ -484,6 +484,22 @@
     .page-tile small { font-family: var(--mono); color: var(--muted); font-size: 0.75rem; }
     @media (max-width: 820px) { .page-grid { grid-template-columns: repeat(2, 1fr); } }
 
+    /* ========== FLAGSHIP HIGHLIGHTS ========== */
+    .group-label { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; margin: 6px 0 -4px; font-family: var(--mono); font-size: 0.9rem; color: var(--muted); }
+    .group-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .group-label b { color: var(--green); text-shadow: 0 0 8px var(--green); }
+    .project.flagship { border-color: rgba(0, 255, 136, 0.6); box-shadow: 0 0 40px rgba(0, 255, 136, 0.18); }
+    .flag { font-family: var(--mono); font-size: 0.72rem; font-weight: 800; color: var(--bg); background: var(--green); padding: 3px 9px; border-radius: 6px; margin-left: 10px; white-space: nowrap; }
+    .flag + .live { margin-left: auto; }
+    .why { margin-top: 12px !important; padding: 10px 14px; border-left: 3px solid var(--green); background: rgba(0, 255, 136, 0.06); border-radius: 0 8px 8px 0; color: var(--text) !important; }
+    .also { grid-column: 1 / -1; font-family: var(--mono); font-size: 0.82rem; color: var(--muted); }
+    .also a { color: var(--blue); }
+    /* Smaller cards for the "more work" row */
+    .project.compact { grid-column: auto; }
+    .project.compact .featured-body { grid-template-columns: 1fr; gap: 16px; }
+    .project.compact .featured-body h3 { font-size: 1.25rem; }
+    .project.compact .feature-list { font-size: 0.8rem; padding: 14px; }
+
     /* ========== FINAL CTA ========== */
     .cta-box { text-align: center; padding: 44px 24px; border-color: rgba(0, 255, 136, 0.4); box-shadow: 0 0 40px rgba(0, 255, 136, 0.12); }
     .cta-box h2 { margin-bottom: 10px; }
@@ -756,7 +772,7 @@
           <a href="#projects" class="btn btn-ghost">See my work</a>
           <a href="Praise-Nadayag-CV-Junior-Full-Stack-Developer.pdf" download="Praise Nadayag CV.pdf" class="btn btn-ghost">download_cv() ↓</a>
         </div>
-        <div class="trust"><span>Live booking system for KLX</span><span>Mobile-first design</span><span>Remote-ready in the Philippines</span></div>
+        <div class="trust"><span>Live booking system for KLX</span><span>Built Content Calendar Studio (SaaS)</span><span>Mobile-first design</span><span>Remote-ready in the Philippines</span></div>
       </div>
 
       <div class="avatar reveal">
@@ -867,19 +883,23 @@
       <h2>Selected work</h2>
       <div class="projects">
 
-        <!-- Featured project: KLX -->
-        <article class="window project featured reveal">
+        <p class="group-label"><b>★</b> flagship_projects</p>
+
+        <!-- Flagship 01: KLX -->
+        <article class="window project featured flagship reveal">
           <div class="window-head">
             <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
             klxphotobooth.space
+            <span class="flag">★ FLAGSHIP 01</span>
             <span class="live">● LIVE</span>
           </div>
           <div class="project-body featured-body">
             <div>
               <div class="project-emoji" aria-hidden="true">🧾📸</div>
               <h3>KLX Receipt Photobooth</h3>
-              <p>A full booking website for a receipt photobooth business in Iligan City. Customers pick an open date on a live calendar, fill out the booking form, see their bill and 50% downpayment computed instantly, pay by QR, upload proof of payment, and receive an email receipt once the booking is confirmed.</p>
-              <div class="tags"><span>Booking Calendar</span><span>Auto Bill Computation</span><span>Email Confirmation</span><span>QR Payment</span><span>Gift Cards</span><span>Mini Games</span></div>
+              <p>The complete digital system behind a real receipt photobooth business in Iligan City. Customers book online on a live calendar, see their bill and 50% downpayment computed instantly, pay by QR and get an email receipt once confirmed. At the event, a custom kiosk app runs the booth itself, and guests scan a QR code to download their soft copy right after printing.</p>
+              <p class="why">From the first inquiry to the printed photo, every step runs on something I built.</p>
+              <div class="tags"><span>Booking Calendar</span><span>Google Calendar Sync</span><span>Email Automation</span><span>QR Payment</span><span>Kiosk App</span><span>AI Chat Assistant</span><span>Node.js Serverless</span></div>
             </div>
             <ul class="feature-list">
               <li><span>✓</span> Live availability calendar</li>
@@ -887,19 +907,13 @@
               <li><span>✓</span> Automatic total and downpayment</li>
               <li><span>✓</span> Proof of payment upload</li>
               <li><span>✓</span> Email booking confirmation</li>
-              <li><span>✓</span> Gift certificate ordering</li>
+              <li><span>✓</span> Photobooth kiosk app</li>
+              <li><span>✓</span> QR soft copy download</li>
+              <li><span>✓</span> AI chat assistant for customers</li>
             </ul>
             <div class="klx-pages">
               <p class="pages-title">// explore the live KLX experience</p>
               <div class="page-grid">
-                <div class="page-tile">
-                  <span class="page-icon" aria-hidden="true">🏠</span>
-                  <b>Home page</b><small>Receipt-style brand intro</small>
-                </div>
-                <div class="page-tile">
-                  <span class="page-icon" aria-hidden="true">🏷️</span>
-                  <b>Rates &amp; packages</b><small>Clear prices and best-value pick</small>
-                </div>
                 <div class="page-tile">
                   <span class="page-icon" aria-hidden="true">🗓️</span>
                   <b>Booking calendar</b><small>Tap an open date to book</small>
@@ -913,40 +927,93 @@
                   <b>Email receipt</b><small>Sent once the booking is confirmed</small>
                 </div>
                 <div class="page-tile">
-                  <span class="page-icon" aria-hidden="true">🎁</span>
-                  <b>Gift certificates</b><small>Order a booth as a gift</small>
+                  <span class="page-icon" aria-hidden="true">📲</span>
+                  <b>Kiosk app</b><small>Tap to start, pick a layout, print</small>
+                </div>
+                <div class="page-tile">
+                  <span class="page-icon" aria-hidden="true">🔳</span>
+                  <b>Instant soft copies</b><small>Guests scan a QR to download</small>
+                </div>
+                <div class="page-tile">
+                  <span class="page-icon" aria-hidden="true">🤖</span>
+                  <b>AI chat assistant</b><small>Answers questions and helps book</small>
                 </div>
               </div>
             </div>
-            <a class="btn btn-primary visit" href="https://klxphotobooth.space" target="_blank" rel="noopener">visit_site() →</a>
+            <div class="project-actions">
+              <a class="btn btn-primary" href="https://klxphotobooth.space" target="_blank" rel="noopener">visit_site() →</a>
+              <small>// also built for KLX: the Halloween and Christmas campaign pages below</small>
+            </div>
           </div>
         </article>
 
-        <!-- Landing page: KLX Halloween campaign -->
-        <article class="window project featured seasonal reveal">
+        <!-- Flagship 02: Content Calendar Studio -->
+        <article class="window project featured flagship reveal">
+          <div class="window-head">
+            <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            contentcalendarstudio.vercel.app
+            <span class="flag">★ FLAGSHIP 02</span>
+            <span class="live">● LIVE</span>
+          </div>
+          <div class="project-body featured-body">
+            <div>
+              <div class="project-emoji" aria-hidden="true">🎬✅</div>
+              <h3>Content Calendar Studio</h3>
+              <p>A content approval and scheduling platform for content creators and social media managers. Each client gets a private calendar link to watch videos, comment and approve, with no login. A post can only be scheduled after the client signs off, so nothing goes out unapproved. A freelance video editor already runs her real client work on it every week, and it's opening to other creators with a 14-day free trial.</p>
+              <p class="why">Stop waiting for approvals in Google Sheets. A product I designed, built and am taking to market on my own.</p>
+              <div class="tags"><span>SaaS</span><span>Supabase</span><span>Google Drive API</span><span>OAuth</span><span>Free Trial Flow</span><span>JavaScript</span><span>Vercel</span></div>
+            </div>
+            <ul class="feature-list">
+              <li><span>✓</span> One calendar per client</li>
+              <li><span>✓</span> Uploads to Google Drive with progress</li>
+              <li><span>✓</span> Private client links, no login needed</li>
+              <li><span>✓</span> Approve first, then schedule</li>
+              <li><span>✓</span> Comments and flipbook video previews</li>
+              <li><span>✓</span> Repeat-content alerts with a 2-week rule</li>
+              <li><span>✓</span> Undo / Redo, even for deleted videos</li>
+              <li><span>✓</span> Facebook &amp; Instagram auto-posting (coming soon)</li>
+            </ul>
+            <div class="klx-pages">
+              <p class="pages-title">// how it works</p>
+              <div class="page-grid">
+                <div class="page-tile">
+                  <span class="page-icon" aria-hidden="true">⬆️</span>
+                  <b>1. Upload</b><small>Drop the video on its posting date</small>
+                </div>
+                <div class="page-tile">
+                  <span class="page-icon" aria-hidden="true">💬</span>
+                  <b>2. Client reviews</b><small>Watch, comment, approve or revise</small>
+                </div>
+                <div class="page-tile">
+                  <span class="page-icon" aria-hidden="true">🚀</span>
+                  <b>3. Schedule</b><small>Unlocked only after approval</small>
+                </div>
+              </div>
+            </div>
+            <div class="project-actions">
+              <a class="btn btn-primary" href="content-calendar-studio-demo.html" target="_blank" rel="noopener">try_demo() →</a>
+              <a class="btn btn-ghost" href="https://contentcalendarstudio.vercel.app" target="_blank" rel="noopener">visit_site() →</a>
+              <small>// demo uses sample data, no sign-up needed</small>
+            </div>
+          </div>
+        </article>
+
+        <p class="group-label">more_work</p>
+
+        <!-- KLX Halloween campaign -->
+        <article class="window project featured compact seasonal reveal">
           <div class="window-head">
             <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
             <span class="path">klxphotobooth.space/halloween</span>
             <span class="live season-tag">● LIVE</span>
           </div>
           <div class="project-body featured-body">
-            <a class="shot" href="https://klxphotobooth.space/halloween.html" target="_blank" rel="noopener" aria-label="Open the KLX Halloween landing page">
-              <img src="klx-halloween-preview.jpg" alt="Screenshot of the KLX Trick or Receipt Halloween landing page" loading="lazy" width="1600" height="900">
-            </a>
             <div>
               <div class="project-emoji" aria-hidden="true">🎃🧾</div>
-              <h3>KLX Halloween Landing Page: "Trick or Receipt!"</h3>
-              <p>A seasonal campaign page that drives Halloween party bookings for KLX. It keeps the receipt look of the main site, adds a spooky hero with a flashlight effect, fog and cobwebs, and sends every "Book" button straight to the live booking calendar. A promo countdown and a Trick or Treat fortune machine keep visitors scrolling until they book.</p>
-              <div class="tags"><span>Landing Page</span><span>Campaign</span><span>Web Audio</span><span>Animations</span><span>Countdown Timer</span><span>Facebook Link Preview</span></div>
+              <h3>KLX Halloween: "Trick or Receipt!"</h3>
+              <p>A seasonal campaign page for KLX with a flashlight hero, fog and cobwebs, suspense music made in the browser, a promo countdown and a Trick or Treat fortune machine. Every "Book" button goes straight to the live calendar.</p>
+              <div class="tags"><span>Landing Page</span><span>Web Audio</span><span>Animations</span><span>Countdown Timer</span></div>
             </div>
-            <ul class="feature-list">
-              <li><span>✓</span> Flashlight hero that follows the cursor</li>
-              <li><span>✓</span> Suspense music made in the browser, no audio files</li>
-              <li><span>✓</span> Tap-to-print Trick or Treat fortunes</li>
-              <li><span>✓</span> Live promo countdown</li>
-              <li><span>✓</span> Rates and all Book buttons linked to the calendar</li>
-              <li><span>✓</span> Custom preview when shared on Facebook</li>
-            </ul>
             <div class="project-actions">
               <a class="btn btn-primary" href="https://klxphotobooth.space/halloween.html" target="_blank" rel="noopener">view_page() →</a>
               <small>// turn your volume up</small>
@@ -954,9 +1021,8 @@
           </div>
         </article>
 
-
-        <!-- Landing page: KLX Christmas campaign -->
-        <article class="window project featured xmas reveal">
+        <!-- KLX Christmas campaign -->
+        <article class="window project featured compact xmas reveal">
           <div class="window-head">
             <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
             <span class="path">klxphotobooth.space/christmas</span>
@@ -965,18 +1031,10 @@
           <div class="project-body featured-body">
             <div>
               <div class="project-emoji" aria-hidden="true">🎄🧾</div>
-              <h3>KLX Christmas Landing Page: "Malipayong Pasko!"</h3>
-              <p>A holiday campaign page that fills KLX's December calendar. Visitors tap to open a gift-style surprise, then see a live countdown to Christmas, the events it's perfect for (company parties, family reunions, church programs, New Year's Eve), two holiday packages, and which December dates are still open. Every button leads to booking, with gift certificates for anyone who wants to give a booth instead.</p>
-              <div class="tags"><span>Landing Page</span><span>Campaign</span><span>Animations</span><span>Countdown Timer</span><span>Bisaya Copy</span><span>Booking Funnel</span></div>
+              <h3>KLX Christmas: "Malipayong Pasko!"</h3>
+              <p>A holiday campaign page that fills KLX's December calendar: a tap-to-open gift intro, a live countdown to Christmas, Classic and Premium holiday packages, open vs booked December dates, and Gift a Booth certificates.</p>
+              <div class="tags"><span>Landing Page</span><span>Countdown Timer</span><span>Bisaya Copy</span><span>Booking Funnel</span></div>
             </div>
-            <ul class="feature-list">
-              <li><span>✓</span> Tap-to-open gift intro</li>
-              <li><span>✓</span> Live countdown to Christmas</li>
-              <li><span>✓</span> Classic and Premium holiday packages</li>
-              <li><span>✓</span> December slots: open vs booked dates</li>
-              <li><span>✓</span> Gift a Booth certificates</li>
-              <li><span>✓</span> Book, call and Messenger buttons</li>
-            </ul>
             <div class="project-actions">
               <a class="btn btn-primary" href="https://klxphotobooth.space/christmas.html" target="_blank" rel="noopener">view_page() →</a>
               <small>// tap the gift to open it</small>
@@ -984,39 +1042,8 @@
           </div>
         </article>
 
-        <!-- Live project: Content Calendar Studio (video review platform) -->
-        <article class="window project featured reveal">
-          <div class="window-head">
-            <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            content-calendar-studio
-            <span class="live">● LIVE</span>
-          </div>
-          <div class="project-body featured-body">
-            <div>
-              <div class="project-emoji" aria-hidden="true">🎬✅</div>
-              <h3>Content Calendar Studio</h3>
-              <p>A video review and content calendar platform for video editors and their clients. Editors upload videos straight to their own Google Drive from a calendar, and each client gets a private link to watch, comment, approve or request revisions, with no login. Already used every week by a freelance video editor with her real clients, and now open to other editors and VAs with a 14-day free trial.</p>
-              <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Supabase</span><span>Google Drive API</span><span>OAuth</span><span>Vercel</span></div>
-            </div>
-            <ul class="feature-list">
-              <li><span>✓</span> Uploads to the editor's Google Drive with progress</li>
-              <li><span>✓</span> Private client links, no login needed</li>
-              <li><span>✓</span> Approval and Scheduled / Published tracking</li>
-              <li><span>✓</span> Comments and flipbook video previews</li>
-              <li><span>✓</span> Repeat-content alerts with a 2-week rule</li>
-              <li><span>✓</span> Undo / Redo, even for deleted videos</li>
-            </ul>
-            <div class="project-actions">
-              <a class="btn btn-primary" href="content-calendar-studio-demo.html" target="_blank" rel="noopener">try_demo() →</a>
-              <a class="btn btn-ghost" href="https://content-calendar-studio-lime.vercel.app" target="_blank" rel="noopener">visit_site() →</a>
-              <small>// demo uses sample data, no sign-up needed</small>
-            </div>
-          </div>
-        </article>
-
-
-        <!-- Live project: Tag Quest (HTML learning game) -->
-        <article class="window project featured reveal">
+        <!-- Tag Quest (HTML learning game) -->
+        <article class="window project featured compact reveal">
           <div class="window-head">
             <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
             tag-quest.html
@@ -1026,22 +1053,14 @@
             <div>
               <div class="project-emoji" aria-hidden="true">🎮&lt;/&gt;</div>
               <h3>Tag Quest: Learn HTML</h3>
-              <p>A browser game for students and beginners who want to get familiar with HTML. Players answer tag challenges by picking or typing the right tag, see the correct answer with a short explanation after every question, and try to finish the quest before running out of lives. Three difficulty modes take them from the basics all the way to forms, tables and semantic HTML.</p>
-              <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Game Logic</span><span>Local Storage</span><span>Education</span></div>
+              <p>A browser game for students and beginners learning HTML. Three difficulty modes, 40+ shuffled questions, multiple choice and type-the-tag challenges, instant explanations, 50/50 hints, lives and a speed timer, with the best score saved per mode.</p>
+              <div class="tags"><span>JavaScript</span><span>Game Logic</span><span>Local Storage</span><span>Education</span></div>
             </div>
-            <ul class="feature-list">
-              <li><span>✓</span> Easy, Normal and Hard modes</li>
-              <li><span>✓</span> 40+ HTML questions, shuffled every game</li>
-              <li><span>✓</span> Multiple choice and type-the-tag challenges</li>
-              <li><span>✓</span> Instant feedback with explanations</li>
-              <li><span>✓</span> 50/50 hints, lives and a speed timer</li>
-              <li><span>✓</span> Best score saved per mode</li>
-            </ul>
-            <a class="btn btn-primary visit" href="tag-quest.html" target="_blank" rel="noopener">play_game() →</a>
+            <div class="project-actions">
+              <a class="btn btn-primary" href="tag-quest.html" target="_blank" rel="noopener">play_game() →</a>
+            </div>
           </div>
         </article>
-
-
 
       </div>
     </section>
@@ -1214,11 +1233,11 @@
       greeting: "Hi there! 👋 I'm Praise's assistant. Ask me about his <b>skills</b>, <b>experience</b>, <b>projects</b>, or how to <b>hire</b> him.",
       about: "<b>Praise Nadayag</b> is a website developer from Iligan City, Philippines, with <b>1.5 years</b> of experience. He builds <b>booking systems</b> with <b>online payment</b> and <b>email automation</b>: customers book and pay online, then get an email receipt once their booking is confirmed.",
       skills: "Here's what Praise works with:<ul><li>HTML5, CSS3 and JavaScript</li><li>Booking systems and email automation</li><li>Supabase for accounts and data</li><li>Responsive design that looks great on phones</li><li>GitHub and Vercel for code and deployment</li></ul>",
-      experience: "Praise has <b>1.5 years</b> of experience building websites. His focus is booking systems and email automation. His live booking site is <b>KLX Receipt Photobooth</b>. He also made <b>Tag Quest</b>, a game that teaches HTML, and <b>Content Calendar Studio</b>, a video review platform.",
-      projects: "Here are Praise's projects:<ul><li><b>KLX Receipt Photobooth</b> (live): a booking website with a calendar, auto billing, QR payment and email confirmation</li><li><b>KLX Christmas landing page</b> (live): a \"Malipayong Pasko!\" holiday campaign with a gift-style intro, Christmas countdown and December booking slots</li><li><b>KLX Halloween landing page</b> (live): a \"Trick or Receipt\" seasonal campaign with interactive effects and booking-focused design</li><li><b>Tag Quest</b> (live): a game for students and beginners learning HTML</li><li><b>Content Calendar Studio</b> (live): a video review and approval platform for video editors and their clients</li></ul>Ask me about any of them!",
-      reelboard: "<b>Content Calendar Studio</b> 🎬 is a video review and content calendar platform for video editors and their clients.<ul><li>Editors upload videos straight to their own Google Drive from a calendar</li><li>Each client gets a private link to watch, comment and approve, with no login</li><li>Tracks approval and Scheduled / Published status</li><li>Warns when the same content is reused too soon</li><li>Undo / Redo, even for deleted videos</li></ul>Built with Supabase, the Google Drive API and Vercel. <a href='content-calendar-studio-demo.html' target='_blank' rel='noopener'>Try the demo here</a>!",
+      experience: "Praise has <b>1.5 years</b> of experience building websites. His two flagship projects are <b>KLX Receipt Photobooth</b>, a full booking system plus kiosk app for a real photobooth business, and <b>Content Calendar Studio</b>, a content approval and scheduling platform he built as his own product. He also made <b>Tag Quest</b>, a game that teaches HTML.",
+      projects: "Praise's two flagship projects:<ul><li><b>KLX Receipt Photobooth</b> (live): booking website, QR payment, email receipts, a photobooth kiosk app and an AI chat assistant</li><li><b>Content Calendar Studio</b> (live): a content approval and scheduling platform for creators and social media managers</li></ul>More work:<ul><li><b>KLX Christmas</b> and <b>KLX Halloween</b> landing pages (live)</li><li><b>Tag Quest</b> (live): a game for beginners learning HTML</li></ul>Ask me about any of them!",
+      reelboard: "<b>Content Calendar Studio</b> 🎬 is a content approval and scheduling platform for content creators and social media managers. No more waiting for approvals in Google Sheets.<ul><li>One calendar per client, videos upload to Google Drive</li><li>Clients get a private link to watch, comment and approve, with no login</li><li>Posts can only be scheduled after the client approves</li><li>Repeat-content alerts and Undo / Redo</li><li>Facebook and Instagram auto-posting coming soon</li></ul>Built with Supabase, the Google Drive API and Vercel. <a href='content-calendar-studio-demo.html' target='_blank' rel='noopener'>Try the demo</a> or visit <a href='https://contentcalendarstudio.vercel.app' target='_blank' rel='noopener'>the live site</a>!",
       tagquest: "<b>Tag Quest</b> 🎮 is a browser game for anyone who wants to learn or get familiar with HTML.<ul><li>Pick <b>Easy</b>, <b>Normal</b> or <b>Hard</b> mode</li><li>Answer tag challenges by choosing or typing the right tag</li><li>See the correct answer and a short explanation every time</li><li>Use 50/50 hints in Easy, beat the 20-second timer in Hard</li><li>Your best score is saved for each mode</li></ul>It's live, <a href='tag-quest.html' target='_blank' rel='noopener'>play it here</a>!",
-      klx: "<b>KLX Receipt Photobooth</b> 🧾📸 is a full booking website for a photobooth business in Iligan City. Customers can:<ul><li>Pick an open date on a live calendar</li><li>Fill out a booking form with add-ons</li><li>See their total and 50% downpayment computed automatically</li><li>Pay by QR and upload proof of payment</li><li>Get their booking confirmation by email</li></ul>It also has gift certificate ordering and mini games. See it live at <a href='https://klxphotobooth.space' target='_blank' rel='noopener'>klxphotobooth.space</a>",
+      klx: "<b>KLX Receipt Photobooth</b> 🧾📸 is the full digital system behind a photobooth business in Iligan City:<ul><li>Live booking calendar synced with Google Calendar</li><li>Automatic total and 50% downpayment, QR payment and proof upload</li><li>Email booking confirmation</li><li>A kiosk app that runs the booth at events</li><li>QR code so guests download their soft copy right after printing</li><li>An AI chat assistant that answers customer questions</li></ul>See it live at <a href='https://klxphotobooth.space' target='_blank' rel='noopener'>klxphotobooth.space</a>",
       christmas: "<b>Malipayong Pasko!</b> 🎄 is a live Christmas landing page Praise built for KLX.<ul><li>Tap-to-open gift intro</li><li>Live countdown to Christmas</li><li>Classic and Premium holiday packages</li><li>December slots showing open and booked dates</li><li>Gift a Booth certificates</li></ul><a href='https://klxphotobooth.space/christmas.html' target='_blank' rel='noopener'>See it live here</a>!",
       halloween: "<b>Trick or Receipt!</b> 🎃 is a live Halloween landing page Praise built for KLX, with a booking-focused campaign and interactive Halloween details. <a href='https://klxphotobooth.space/halloween.html' target='_blank' rel='noopener'>See it live here</a> (turn your volume up!)",
       booking: "Here's how Praise's booking websites work:<ul><li><b>1.</b> The customer books online, any time of day</li><li><b>2.</b> The system saves the booking automatically</li><li><b>3.</b> A receipt confirmation lands in their email within seconds</li></ul>No manual typing, no missed messages. Bookings 24/7, even while you sleep. 😴",
@@ -1233,11 +1252,11 @@
 
     // Keywords that point to each answer. Earlier topics win ties.
     const intents = [
-      { id: "klx", words: ["klx", "photobooth", "photo booth", "klxphotobooth"] },
+      { id: "klx", words: ["klx", "photobooth", "photo booth", "klxphotobooth", "kiosk"] },
       { id: "christmas", words: ["christmas", "xmas", "pasko", "malipayong pasko", "holiday", "holidays", "december", "new year", "company party", "reunion"] },
       { id: "halloween", words: ["halloween", "trick", "treat", "landing page", "landing pages", "landing", "campaign", "promo", "spooky"] },
       { id: "cv", words: ["cv", "resume", "résumé", "curriculum vitae", "download cv", "download resume"] },
-      { id: "reelboard", words: ["content calendar studio", "calendar studio", "reelboard", "reel board", "reelboard studio", "video", "videos", "editor", "editors", "video editor", "approval", "approve", "review", "drive", "google drive", "content calendar"] },
+      { id: "reelboard", words: ["content calendar studio", "calendar studio", "reelboard", "reel board", "reelboard studio", "video", "videos", "editor", "editors", "video editor", "approval", "approve", "review", "drive", "google drive", "content calendar", "saas", "product", "schedule", "scheduling", "social media"] },
       { id: "tagquest", words: ["tag quest", "tagquest", "game", "games", "quiz", "learn html", "learning html", "student", "students", "beginner", "beginners", "play"] },
       { id: "booking", words: ["booking", "book", "automation", "automated", "how does it work", "how it works", "receipt", "flow"] },
       { id: "pricing", words: ["price", "pricing", "cost", "rate", "rates", "how much", "budget", "quote", "fee"] },

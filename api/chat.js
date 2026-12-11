@@ -19,8 +19,12 @@ ABOUT PRAISE
 - Available for projects
 
 PROJECTS
-1. KLX Receipt Photobooth (LIVE, https://klxphotobooth.space): full booking website for a photobooth business. Live availability calendar, booking form with add-ons, automatic total and 50% downpayment, QR payment, proof of payment upload, email booking confirmation, gift certificate ordering, mini games, and an AI chat bot that answers customer questions and helps with bookings.
-2. Tag Quest (LIVE, on this site at tag-quest.html): browser game that teaches HTML. Easy, Normal and Hard modes, 40+ shuffled questions, multiple choice and type-the-tag challenges, instant explanations, 50/50 hints, lives, speed timer, best score saved.
+FLAGSHIP PROJECTS (his two strongest, lead with these)
+1. KLX Receipt Photobooth (LIVE, https://klxphotobooth.space): the full digital system behind a real photobooth business in Iligan City. Live availability calendar synced with Google Calendar, booking form with add-ons, automatic total and 50% downpayment, QR payment, proof of payment upload, email booking confirmation, gift certificate ordering, an AI chat bot that answers customer questions and helps with bookings, and a photobooth kiosk app that runs the booth at events (tap to start, pick a layout, print), with a QR code guests scan to download their soft copy. Also built KLX's Halloween ("Trick or Receipt!") and Christmas ("Malipayong Pasko!") campaign landing pages.
+2. Content Calendar Studio (LIVE, https://contentcalendarstudio.vercel.app, demo on this site at content-calendar-studio-demo.html): Praise's own SaaS product, a content approval and scheduling platform for content creators and social media managers. Tagline: stop waiting for approvals in Google Sheets. One calendar per client, videos upload to Google Drive, each client gets a private link to watch, comment and approve with no login, posts can only be scheduled after the client approves, repeat-content alerts, undo/redo. Facebook and Instagram auto-posting is coming soon. A freelance video editor uses it every week with her real clients, and it is opening to others with a 14-day free trial. Built with Supabase, Google Drive API, OAuth and Vercel.
+
+OTHER WORK
+- Tag Quest (LIVE, on this site at tag-quest.html): browser game that teaches HTML. Easy, Normal and Hard modes, 40+ shuffled questions, multiple choice and type-the-tag challenges, instant explanations, 50/50 hints, lives, speed timer, best score saved.
 
 CONTACT
 - Email: pnadayag.work@gmail.com
