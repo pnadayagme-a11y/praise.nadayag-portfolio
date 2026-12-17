@@ -445,7 +445,8 @@
     .service { padding: 26px; display: flex; flex-direction: column; gap: 12px; transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s; }
     .service:hover { transform: translateY(-6px); border-color: var(--green); box-shadow: 0 0 30px rgba(0, 255, 136, 0.15); }
     .service .icon { font-size: 2rem; }
-    .service h3 { margin: 0; font-size: 1.2rem; }
+    .service h3 { margin: 0; font-size: 1.2rem; line-height: 1.35; }
+    .service .svc-label { font-family: var(--mono); font-size: 0.78rem; color: var(--green); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: -6px; }
     .service p { margin: 0; color: var(--muted); font-size: 0.93rem; }
     .service ul { margin: 0; padding: 0; list-style: none; font-family: var(--mono); font-size: 0.82rem; display: grid; gap: 6px; }
     .service li::before { content: "> "; color: var(--green); }
@@ -790,23 +791,26 @@
       <div class="services">
         <article class="window service highlight reveal">
           <div class="icon" aria-hidden="true">🗓️</div>
-          <h3>Online booking system</h3>
-          <p>Customers see open dates and book themselves, any time of day, without messaging you first.</p>
-          <ul><li>Live availability calendar</li><li>Booking form with packages and add-ons</li><li>Blocks dates that are already taken</li><li>Works smoothly on any phone</li></ul>
+          <span class="svc-label">Online booking system</span>
+          <h3>Stop answering "Is this date still open?" at midnight.</h3>
+          <p>Customers check open dates and book on their own, any time, even while you sleep.</p>
+          <ul><li>No more back-and-forth messages just to confirm a date</li><li>Taken dates block automatically, so you never double-book</li><li>Customers choose their package and add-ons, so you get the full order up front</li></ul>
           <span class="proof">// live on KLX Photobooth</span>
         </article>
         <article class="window service reveal">
           <div class="icon" aria-hidden="true">💳</div>
-          <h3>Online payment</h3>
-          <p>The site does the math and collects the down payment, so every booking comes in with the down payment already sent.</p>
-          <ul><li>Automatic bill and down payment</li><li>QR code payment</li><li>Proof of payment upload</li><li>Gift certificate ordering</li></ul>
+          <span class="svc-label">Online payment</span>
+          <h3>Get the deposit before you lift a finger.</h3>
+          <p>Bookings arrive already paid, so no-shows stop eating your calendar.</p>
+          <ul><li>Deposit computed and collected automatically</li><li>QR payment with proof upload, so there's no chasing screenshots in your DMs</li><li>Approve the booking and the customer gets their receipt by email automatically</li></ul>
           <span class="proof">// live on KLX Photobooth</span>
         </article>
         <article class="window service reveal">
           <div class="icon" aria-hidden="true">📧</div>
-          <h3>Email automation</h3>
-          <p>Once a booking is confirmed, the customer gets a receipt in their inbox with no typing on your end.</p>
-          <ul><li>Automatic email receipts</li><li>Booking details in every email</li><li>Booking alerts sent to you</li><li>Less follow-up work for you</li></ul>
+          <span class="svc-label">Email automation</span>
+          <h3>Every booking confirmed. Zero typing.</h3>
+          <p>You get an alert the moment someone books. One click to approve, and their receipt sends itself.</p>
+          <ul><li>You get notified as soon as a booking comes in</li><li>Approved bookings trigger an automatic email receipt with all the details</li><li>Fewer "Did you get my payment?" messages, and more time for the actual work</li></ul>
           <span class="proof">// live on KLX Photobooth</span>
         </article>
       </div>
