@@ -495,6 +495,16 @@
     .why { margin-top: 12px !important; padding: 10px 14px; border-left: 3px solid var(--green); background: rgba(0, 255, 136, 0.06); border-radius: 0 8px 8px 0; color: var(--text) !important; }
     .also { grid-column: 1 / -1; font-family: var(--mono); font-size: 0.82rem; color: var(--muted); }
     .also a { color: var(--blue); }
+    /* Full-stack badge + stack breakdown */
+    .fs-badge { font-family: var(--mono); font-size: 0.72rem; font-weight: 800; color: var(--blue); border: 1px solid rgba(97, 218, 251, 0.6); background: rgba(97, 218, 251, 0.1); padding: 2px 8px; border-radius: 6px; margin-left: 8px; white-space: nowrap; }
+    .stack-break { grid-column: 1 / -1; }
+    .stack-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .stack-layer { padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); }
+    .stack-layer h4 { margin: 0 0 8px; font-family: var(--mono); font-size: 0.78rem; color: var(--green); text-transform: uppercase; letter-spacing: 0.06em; }
+    .stack-layer ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 0.82rem; color: var(--muted); }
+    .stack-layer li b { color: var(--text); font-weight: 600; }
+    @media (max-width: 820px) { .stack-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .stack-grid { grid-template-columns: 1fr; } .fs-badge { display: none; } }
     /* Smaller cards for the "more work" row */
     .project.compact { grid-column: auto; }
     .project.compact .featured-body { grid-template-columns: 1fr; gap: 16px; }
@@ -929,6 +939,7 @@
             <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
             klxphotobooth.space
             <span class="flag">★ FLAGSHIP 01</span>
+            <span class="fs-badge">FULL STACK</span>
             <span class="live">● LIVE</span>
           </div>
           <div class="project-body featured-body">
@@ -949,6 +960,42 @@
               <li><span>✓</span> QR soft copy download</li>
               <li><span>✓</span> AI chat assistant for customers</li>
             </ul>
+            <div class="stack-break">
+              <p class="pages-title">// full_stack.breakdown()</p>
+              <div class="stack-grid">
+                <div class="stack-layer">
+                  <h4>Frontend</h4>
+                  <ul>
+                    <li><b>HTML, CSS, JavaScript</b>, mobile-first</li>
+                    <li>Live calendar and booking form with add-ons</li>
+                    <li>Bill and 50% downpayment computed instantly</li>
+                  </ul>
+                </div>
+                <div class="stack-layer">
+                  <h4>Backend</h4>
+                  <ul>
+                    <li><b>Google Apps Script</b> web app takes bookings and payment proofs</li>
+                    <li><b>Vercel serverless function</b> for the AI chat, API key kept server-side</li>
+                  </ul>
+                </div>
+                <div class="stack-layer">
+                  <h4>Data</h4>
+                  <ul>
+                    <li><b>Google Sheets</b> for bookings and voucher codes</li>
+                    <li><b>Google Drive</b> for client photo folders</li>
+                    <li>Codes checked on the server, never exposed in the browser</li>
+                  </ul>
+                </div>
+                <div class="stack-layer">
+                  <h4>Integrations</h4>
+                  <ul>
+                    <li><b>Google Calendar API</b> for live availability</li>
+                    <li><b>Gemini API</b> for the chat assistant</li>
+                    <li>Email confirmations and a custom kiosk app</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
             <div class="klx-pages">
               <p class="pages-title">// explore the live KLX experience</p>
               <div class="page-grid">
@@ -991,6 +1038,7 @@
             <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
             contentcalendarstudio.vercel.app
             <span class="flag">★ FLAGSHIP 02</span>
+            <span class="fs-badge">FULL STACK</span>
             <span class="live">● LIVE</span>
           </div>
           <div class="project-body featured-body">
@@ -1011,6 +1059,42 @@
               <li><span>✓</span> Undo / Redo, even for deleted videos</li>
               <li><span>✓</span> Facebook &amp; Instagram auto-posting (coming soon)</li>
             </ul>
+            <div class="stack-break">
+              <p class="pages-title">// full_stack.breakdown()</p>
+              <div class="stack-grid">
+                <div class="stack-layer">
+                  <h4>Frontend</h4>
+                  <ul>
+                    <li><b>Vanilla JavaScript</b>, no build step</li>
+                    <li>Editor app, client board and admin panel</li>
+                    <li>Upload progress, flipbook previews, undo/redo</li>
+                  </ul>
+                </div>
+                <div class="stack-layer">
+                  <h4>Backend</h4>
+                  <ul>
+                    <li><b>Supabase Edge Functions</b> (TypeScript) on a 5-minute cron for auto-posting</li>
+                    <li><b>Node.js + GitHub Actions</b> for hourly emails and weekly backups</li>
+                  </ul>
+                </div>
+                <div class="stack-layer">
+                  <h4>Database &amp; Auth</h4>
+                  <ul>
+                    <li><b>PostgreSQL</b> for boards, posts, comments, subscriptions and payments</li>
+                    <li><b>Row Level Security</b> on every table</li>
+                    <li>Google OAuth and email sign-in</li>
+                  </ul>
+                </div>
+                <div class="stack-layer">
+                  <h4>Integrations</h4>
+                  <ul>
+                    <li><b>Google Drive API</b> with the limited drive.file scope</li>
+                    <li><b>Meta Graph API</b> for Facebook and Instagram</li>
+                    <li>Trial, payment approval and email flows</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
             <div class="klx-pages">
               <p class="pages-title">// how it works</p>
               <div class="page-grid">
