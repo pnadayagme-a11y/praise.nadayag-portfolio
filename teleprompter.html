@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teleprompter Recorder</title>
+<style>
+  :root { --bg:#0f0f17; --panel:#1a1a26; --line:#2c2c3d; --text:#f2f2f7; --muted:#9a9ab0; --accent:#00d68f; --rec:#ff4d5e; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .prompter { position:sticky; top:0; z-index:5; background:#000; border-bottom:1px solid var(--line); height:var(--ph,150px); overflow:hidden; }
+  .prompter .track { padding:14px 8%; text-align:center; font-weight:600; line-height:1.45; font-size:var(--fs,30px); will-change:transform; }
+  .prompter .track.mirror { transform:scaleX(-1); }
+  .prompter::after { content:""; position:absolute; inset:auto 0 0 0; height:40px; background:linear-gradient(transparent,#000); pointer-events:none; }
+  .hint { position:absolute; top:4px; background:#000; padding:0 8px; border-radius:6px; left:50%; transform:translateX(-50%); font-size:11px; color:var(--muted); z-index:2; }
+  main { max-width:1100px; margin:0 auto; padding:18px; display:grid; grid-template-columns: 1.6fr 1fr; gap:18px; }
+  @media (max-width:850px){ main { grid-template-columns:1fr; } }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px; }
+  .stage { position:relative; aspect-ratio:16/9; background:#000; border-radius:10px; overflow:hidden; }
+  video { width:100%; height:100%; object-fit:cover; display:block; }
+  #live { transform:scaleX(-1); }
+  .badge { position:absolute; top:10px; left:10px; background:rgba(0,0,0,.6); padding:4px 10px; border-radius:20px; font-size:14px; font-variant-numeric:tabular-nums; }
+  .badge.on { background:var(--rec); }
+  .count { position:absolute; inset:0; display:none; place-items:center; font-size:120px; font-weight:800; background:rgba(0,0,0,.35); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; align-items:center; }
+  button, .btn { border:0; border-radius:10px; padding:11px 16px; font:inherit; font-weight:600; cursor:pointer; background:#2c2c3d; color:var(--text); text-decoration:none; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .primary { background:var(--accent); color:#002616; }
+  .rec { background:var(--rec); color:#fff; }
+  label { display:block; font-size:13px; color:var(--muted); margin:12px 0 4px; }
+  textarea { width:100%; min-height:150px; background:#111119; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:10px; font:inherit; resize:vertical; }
+  input[type=range] { width:100%; }
+  select { width:100%; background:#111119; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px; font:inherit; }
+  .muted { color:var(--muted); font-size:13px; }
+  .check { display:flex; gap:8px; align-items:center; margin-top:12px; font-size:14px; }
+  h1 { font-size:18px; margin:0 0 4px; }
+  #error { color:#ff8a95; font-size:14px; margin-top:10px; }
+  #reviewWrap { display:none; margin-top:14px; }
+</style>
+</head>
+<body>
+
+<div class="prompter" id="prompter">
+  <span class="hint">keep your eyes here, near the camera</span>
+  <div class="track" id="track"></div>
+</div>
+
+<main>
+  <section class="card">
+    <div class="stage">
+      <video id="live" autoplay muted playsinline></video>
+      <div class="badge" id="timer">0.0s</div>
+      <div class="count" id="count">3</div>
+    </div>
+    <div class="row">
+      <button class="primary" id="startCam">Turn on camera</button>
+      <button class="rec" id="recBtn" disabled>● Record</button>
+      <button id="stopBtn" disabled>■ Stop</button>
+    </div>
+    <div id="error"></div>
+
+    <div id="reviewWrap">
+      <h1>Your take</h1>
+      <div class="stage"><video id="review" controls playsinline></video></div>
+      <div class="row">
+        <a class="btn primary" id="download" download>⬇ Download video</a>
+        <button id="again">Record again</button>
+        <span class="muted" id="info"></span>
+      </div>
+    </div>
+  </section>
+
+  <aside class="card">
+    <h1>Teleprompter Recorder</h1>
+    <p class="muted">No watermark. The video stays on your computer until you download it.</p>
+
+    <label for="script">Your script</label>
+    <textarea id="script">Hi, I'm Praise Nadayag from the Philippines. I have 3 years of experience as a Referral Coordinator for a US healthcare team. I process patient referrals, check authorization approvals, send medical records, and keep patients and facilities updated. Thank you!</textarea>
+
+    <label for="speed">Scroll speed: <span id="speedVal"></span></label>
+    <input type="range" id="speed" min="5" max="80" value="14">
+
+    <label for="size">Text size: <span id="sizeVal"></span></label>
+    <input type="range" id="size" min="18" max="60" value="30">
+
+    <label for="height">Prompter height: <span id="heightVal"></span></label>
+    <input type="range" id="height" min="90" max="320" value="150">
+
+    <label for="camSel">Camera</label>
+    <select id="camSel"><option>Turn on the camera first</option></select>
+
+    <label for="micSel">Microphone (pick your headset)</label>
+    <select id="micSel"><option>Turn on the camera first</option></select>
+
+    <label class="check"><input type="checkbox" id="countdown" checked> 3-second countdown before recording</label>
+    <label class="check"><input type="checkbox" id="mirror"> Mirror text (for a glass teleprompter)</label>
+    <label class="check"><input type="checkbox" id="autostop" checked> Stop at 15 seconds</label>
+
+    <div class="row"><button id="previewScroll">Practice scroll</button><button id="resetScroll">Reset</button></div>
+    <p class="muted">Tip: press <b>Space</b> to pause or resume the scroll.</p>
+  </aside>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const track = $("track"), prompter = $("prompter"), live = $("live");
+let stream = null, recorder = null, chunks = [], startTime = 0, timerId = null, scrollId = null;
+let offset = 0, scrolling = false, lastTs = 0, mime = "", ext = "webm";
+
+function renderScript(){ track.textContent = $("script").value; }
+function applySettings(){
+  prompter.style.setProperty("--fs", $("size").value + "px");
+  prompter.style.setProperty("--ph", $("height").value + "px");
+  $("sizeVal").textContent = $("size").value + "px";
+  $("heightVal").textContent = $("height").value + "px";
+  $("speedVal").textContent = $("speed").value;
+  track.classList.toggle("mirror", $("mirror").checked);
+  drawOffset();
+}
+function drawOffset(){
+  const m = $("mirror").checked ? " scaleX(-1)" : "";
+  track.style.transform = "translateY(" + (-offset) + "px)" + m;
+}
+function step(ts){
+  if (!scrolling) return;
+  if (lastTs) offset += (ts - lastTs) / 1000 * Number($("speed").value);
+  lastTs = ts;
+  const max = track.scrollHeight - prompter.clientHeight + 40;
+  if (offset > max) { offset = Math.max(max, 0); scrolling = false; }
+  drawOffset();
+  scrollId = requestAnimationFrame(step);
+}
+function startScroll(){ scrolling = true; lastTs = 0; cancelAnimationFrame(scrollId); scrollId = requestAnimationFrame(step); }
+function stopScroll(){ scrolling = false; cancelAnimationFrame(scrollId); }
+function resetScroll(){ stopScroll(); offset = 0; drawOffset(); }
+
+async function listDevices(){
+  const devs = await navigator.mediaDevices.enumerateDevices();
+  const fill = (sel, kind, current) => {
+    const list = devs.filter(d => d.kind === kind);
+    sel.innerHTML = list.map((d,i) => `<option value="${d.deviceId}">${d.label || kind + " " + (i+1)}</option>`).join("");
+    if (current) sel.value = current;
+  };
+  const vt = stream && stream.getVideoTracks()[0], at = stream && stream.getAudioTracks()[0];
+  fill($("camSel"), "videoinput", vt && vt.getSettings().deviceId);
+  fill($("micSel"), "audioinput", at && at.getSettings().deviceId);
+}
+
+async function startCamera(){
+  $("error").textContent = "";
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  const cam = $("camSel").value, mic = $("micSel").value;
+  const useIds = stream !== null;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { width:{ideal:1280}, height:{ideal:720}, ...(useIds && cam ? { deviceId:{exact:cam} } : {}) },
+      audio: { echoCancellation:true, noiseSuppression:true, ...(useIds && mic ? { deviceId:{exact:mic} } : {}) }
+    });
+    live.srcObject = stream;
+    await listDevices();
+    $("recBtn").disabled = false;
+    $("startCam").textContent = "Restart camera";
+  } catch (e) {
+    $("error").textContent = "Couldn't open the camera or microphone. Allow access in the browser's address bar, close other apps using the camera (like the Windows Camera app), then try again. (" + e.name + ")";
+  }
+}
+
+function pickMime(){
+  const options = ["video/mp4;codecs=avc1,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
+  for (const t of options) if (window.MediaRecorder && MediaRecorder.isTypeSupported(t)) return t;
+  return "";
+}
+
+function countdown(){
+  return new Promise(res => {
+    if (!$("countdown").checked) return res();
+    let n = 3; const c = $("count"); c.style.display = "grid"; c.textContent = n;
+    const id = setInterval(() => { n--; if (n === 0) { clearInterval(id); c.style.display = "none"; res(); } else c.textContent = n; }, 1000);
+  });
+}
+
+async function record(){
+  $("recBtn").disabled = true; $("reviewWrap").style.display = "none";
+  resetScroll();
+  await countdown();
+  mime = pickMime(); ext = mime.includes("mp4") ? "mp4" : "webm";
+  chunks = [];
+  recorder = new MediaRecorder(stream, { mimeType: mime || undefined, videoBitsPerSecond: 4_000_000 });
+  recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  recorder.onstop = finish;
+  recorder.start(250);
+  startTime = performance.now();
+  $("timer").classList.add("on");
+  $("stopBtn").disabled = false;
+  startScroll();
+  timerId = setInterval(() => {
+    const s = (performance.now() - startTime) / 1000;
+    $("timer").textContent = "● " + s.toFixed(1) + "s";
+    if ($("autostop").checked && s >= 15) stop();
+  }, 100);
+}
+
+function stop(){
+  if (!recorder || recorder.state === "inactive") return;
+  recorder.stop(); clearInterval(timerId); stopScroll();
+  $("stopBtn").disabled = true; $("timer").classList.remove("on");
+}
+
+function finish(){
+  const secs = ((performance.now() - startTime) / 1000).toFixed(1);
+  const blob = new Blob(chunks, { type: mime || "video/webm" });
+  const url = URL.createObjectURL(blob);
+  $("review").src = url;
+  const a = $("download"); a.href = url; a.download = "Praise-Nadayag-Introduction." + ext;
+  $("info").textContent = secs + "s · " + (blob.size/1048576).toFixed(1) + " MB · ." + ext;
+  $("timer").textContent = secs + "s";
+  $("reviewWrap").style.display = "block";
+  $("recBtn").disabled = false;
+  $("review").scrollIntoView({ behavior:"smooth", block:"center" });
+}
+
+$("script").addEventListener("input", () => { renderScript(); resetScroll(); });
+["speed","size","height","mirror"].forEach(id => $(id).addEventListener("input", applySettings));
+$("camSel").addEventListener("change", startCamera);
+$("micSel").addEventListener("change", startCamera);
+$("startCam").onclick = startCamera;
+$("recBtn").onclick = record;
+$("stopBtn").onclick = stop;
+$("again").onclick = record;
+$("previewScroll").onclick = () => scrolling ? stopScroll() : startScroll();
+$("resetScroll").onclick = resetScroll;
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && document.activeElement.tagName !== "TEXTAREA") { e.preventDefault(); scrolling ? stopScroll() : startScroll(); }
+});
+
+renderScript(); applySettings();
+if (!navigator.mediaDevices || !window.MediaRecorder) $("error").textContent = "This browser can't record video. Please open this page in Google Chrome or Microsoft Edge.";
+</script>
+</body>
+</html>
